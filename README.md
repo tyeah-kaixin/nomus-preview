@@ -13,16 +13,11 @@
 
 </div>
 
-![NOMUS-preview title card](assets/nomus-preview-promo-poster.jpg)
+[![NOMUS-preview title card — click to watch the promo video](assets/nomus-preview-promo-poster.jpg)](assets/nomus-preview-promo.mp4)
 
 ## Promo video · 宣传视频
 
-<video controls poster="assets/nomus-preview-promo-poster.jpg" width="100%">
-  <source src="assets/nomus-preview-promo.mp4" type="video/mp4">
-  Your browser does not support the video tag. <a href="assets/nomus-preview-promo.mp4">Download the video</a>.
-</video>
-
-▶ **[Watch / download the promo video (3:19, 1080p, Chinese)](assets/nomus-preview-promo.mp4)**
+▶ **[Watch / download the promo video (3:19, 1080p, Chinese)](assets/nomus-preview-promo.mp4)** — click the title card above or this link.
 
 The video uses a "why do language models end up universal?" analogy to introduce the case for a single universal physical simulation system, then walks through side-by-side comparisons (3D obstacle dam break vs. WorldParticle BF16, acoustics Helmholtz vs. FNO) and the 98-operating-point benchmark sweep.
 
