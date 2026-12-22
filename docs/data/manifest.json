@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "generated": "2026-11-30",
+  "source": "NOMUS_RenderData_All_20261129",
+  "coordinate_note": "位置单位为各场景原生物理单位；场为归一化物理量。",
+  "domains": [
+    {
+      "slug": "w01_dambreak",
+      "name_zh": "三维溃坝",
+      "domain_zh": "粒子流体",
+      "kind": "points",
+      "arms": {
+        "nomus": "NOMUS",
+        "model": "WorldParticle BF16",
+        "ref": "参考解"
+      },
+      "frames": 48,
+      "numbers": {
+        "speedup": "5.51–5.89×",
+        "ours_s": "30.9–34.86",
+        "ref_s": "181.7–192.1",
+        "headline": "5.5",
+        "unit": "×",
+        "caption": "同等精度下，快 5.5 倍"
+      },
+      "benchmarks": [
+        {
+          "id": "W01",
+          "domain": "WorldParticle",
+          "benchmark": "3D dam break around obstacles",
+          "scope": "20 official holdouts · 7,020 moving particles × 599 frames · 201.84 MB FP64 each",
+          "comparator": "WorldParticle BF16",
+          "latency": "5.51–5.89× per case",
+          "quality": "20/20 lower position and velocity MSE. Position MSE falls 0.80–42.92%, velocity MSE falls 3.26–47.49%.",
+          "protocol": "One frozen policy across the holdout list. Sampled obstacle and wall geometry checks. Warm full host delivery.",
+          "evidence_ids": [
+            "S007"
+          ],
+          "ours_s": [
+            30.9,
+            34.86
+          ],
+          "ref_s": [
+            181.69,
+            192.13
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S007",
+          "file": "outputs/worldparticle_fancy_fluid_complete_comparison_20261126.md",
+          "locator": "Line 366",
+          "excerpt": "同一规则在 20／20 例的整段位置 MSE、速度 MSE 和暖请求耗时均领先同卡 WorldParticle BF16。位置 MSE 低 0.80%–42.92%，速度 MSE 低 3.26%–47.49%。相对先前覆盖表逐例挑选的数值候选，此固定路线的 20 例位置 MSE 均不高。完整推进和 FP64 内存交付耗时 30.90–34.86 秒，模型为 181.69–192.13 秒，对应同例 5.51–5.89 倍。可见输入下载、任务响应准备和离线计分单列。前缀选路本身耗时 0.013–0.070 秒。此前按例选候选的最快时间为 6.90 秒，这次验证的是同一固定配方的质量和整段耗时。",
+          "sha256": "2c676f421d7600800a18fa486bf6fb9acc2810720083f8bff0d0d0489fce2889",
+          "bytes": 63592
+        }
+      ],
+      "note": "20 个官方留出例，7,020 个粒子 × 599 帧",
+      "shape": [
+        48,
+        2200,
+        3
+      ],
+      "bounds": [
+        [
+          -1.9259999990463257,
+          0.07400000095367432,
+          -0.9259999990463257
+        ],
+        [
+          1.9259999990463257,
+          1.9175939559936523,
+          0.9259999990463257
+        ]
+      ]
+    },
+    {
+      "slug": "f01_circular",
+      "name_zh": "圆盘溃坝",
+      "domain_zh": "流体与 PDE",
+      "kind": "field",
+      "arms": {
+        "nomus": "NOMUS",
+        "baseline": "FNO",
+        "reference": "参考解"
+      },
+      "frames": 49,
+      "numbers": {
+        "frames_total": "18,200",
+        "pass": "18,200 / 18,200",
+        "headline": "18,200",
+        "unit": "帧",
+        "caption": "全部满足 10⁻⁴ 误差门槛"
+      },
+      "benchmarks": [
+        {
+          "id": "F01",
+          "domain": "Fluids and PDEs",
+          "benchmark": "PDEBench circular dam break",
+          "scope": "200 cases · 128² · 91 future states · 18,200 scored frames",
+          "comparator": "Official FNO",
+          "latency": "2.70–2.74× batch · 3.55–3.66× single-case",
+          "quality": "18,200/18,200 frames satisfy 10⁻⁴. Worst relative L2 2.344e−8 vs 1.266e−2.",
+          "protocol": "Two 100-case partitions. Single-case warm latency 45.44–45.63 ms. Complete FP64 output.",
+          "evidence_ids": [
+            "S023"
+          ],
+          "ours_s": [
+            1.49,
+            1.498
+          ],
+          "ref_s": [
+            4.016,
+            4.098
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S023",
+          "file": "outputs/pdebench_swe_quadrant_comparison_20261125.md",
+          "locator": "Line 14",
+          "excerpt": "200 例全部单例更快，18,200 个未来水深帧全部误差更低。单例配对在相邻实例间交替程序执行顺序。整批按 FNO、MoE、MoE、FNO 顺序运行，数值用 4 个 CPU 工作线程。FNO 在 4、8、16、25 中按实测选批大小，两组均选 8。两条路线的批量输出各自在反序中逐位一致。数值首次初始化和 JIT 为 3.90–4.00 s，模型加载并放入设备为 0.13–0.14 s，另有预热。表中速度适用于已启动的服务。 前 100 例输入绑定 · 前 100 例收据 · 后 100 例输入绑定 · 后 100 例收据 …",
+          "sha256": "c768311778d7ec6bc04e42ceb252b786cc406896da643dbba26c299caccc4f31",
+          "bytes": 4455
+        }
+      ],
+      "note": "200 个算例 × 91 个未来状态，128² 网格",
+      "shape": [
+        49,
+        96,
+        96
+      ],
+      "field": "water depth"
+    },
+    {
+      "slug": "g01_sand",
+      "name_zh": "三维砂堆坍塌",
+      "domain_zh": "颗粒与材料",
+      "kind": "points",
+      "arms": {
+        "nomus": "NOMUS",
+        "baseline": "TRACE",
+        "reference": "参考解"
+      },
+      "frames": 40,
+      "numbers": {
+        "speedup": "172× / 345×",
+        "headline": "172",
+        "unit": "×",
+        "caption": "相较 TRACE，快 172 倍"
+      },
+      "benchmarks": [
+        {
+          "id": "G01",
+          "domain": "Granular and material flow",
+          "benchmark": "Sand-3D granular collapse",
+          "scope": "Two official holdouts · 11,145 / 19,762 particles · 349 forecasts",
+          "comparator": "TRACE",
+          "latency": "172× / 345× · 0.8725 s physical span",
+          "quality": "Mean coordinate relative L2 9.52% / 13.32% vs 13.63% / 16.51%. Lower in 349/349 and 347/349 frames.",
+          "protocol": "Two public test cases on RTX 5060, with three numeric repeats per case. Relative L2 is computed on matched coordinates. Paper Table 4 gives a separate published 3D RMSE and deposit comparison.",
+          "evidence_ids": [
+            "S017"
+          ],
+          "ours_s": [
+            0.552,
+            0.802
+          ],
+          "ref_s": [
+            97.079,
+            275.027
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S017",
+          "file": "outputs/trace_sand3d_two_cases_realtime_20261126.md",
+          "locator": "Line 7",
+          "excerpt": "第 1 条，11,145 粒子 · 0.552–0.564 s · 97.079 s · 9.52% / 13.63% · 349/349 · 5/349 / 0/349",
+          "sha256": "2c3d791ac2ce7952b9708f534cef041aadf7d04f82ad878de017655905ffac13",
+          "bytes": 3980
+        }
+      ],
+      "note": "两个官方留出例，11,145 / 19,762 个粒子",
+      "shape": [
+        40,
+        1200,
+        3
+      ],
+      "bounds": [
+        [
+          0.2058739960193634,
+          0.20542900264263153,
+          0.20625099539756775
+        ],
+        [
+          0.7925249934196472,
+          0.7898790240287781,
+          0.7865880131721497
+        ]
+      ]
+    },
+    {
+      "slug": "m01_tdgl",
+      "name_zh": "铁电薄膜",
+      "domain_zh": "材料与热",
+      "kind": "field",
+      "arms": {
+        "nomus": "NOMUS",
+        "baseline": "Duhamel-NO",
+        "reference": "参考解"
+      },
+      "frames": 49,
+      "numbers": {
+        "pass": "1,600 / 1,600",
+        "headline": "1,600",
+        "unit": "帧",
+        "caption": "一帧不差，最差相对误差 1.7×10⁻⁷"
+      },
+      "benchmarks": [
+        {
+          "id": "M01",
+          "domain": "Materials and thermodynamics",
+          "benchmark": "FerroX ferroelectric thin film",
+          "scope": "Four holdouts · 10×64×64 · 400 frames · 131.07 MB FP64 each",
+          "comparator": "Released Duhamel-NO (Duhamel-UNO checkpoint)",
+          "latency": "7.88–11.36×",
+          "quality": "1,600/1,600 frames within 1e−4. Worst relative L2 1.70e−7. Released checkpoint mean trajectory L2 agrees with author same-case values within 2.63e−4.",
+          "protocol": "Two edge and two interior cases. Instance preparation included in the measured result.",
+          "evidence_ids": [
+            "S059"
+          ],
+          "ours_s": [
+            0.15,
+            0.21
+          ],
+          "ref_s": [
+            1.658,
+            1.701
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S059",
+          "file": "outputs/ferroelectric_tdgl_full_comparison_20261126.md",
+          "locator": "Line 7",
+          "excerpt": "c0004_s2004 · 0.2104／1.6580 s · 7.88× · 7.43e−8／23.24% · 1.70e−7",
+          "sha256": "e96c6fb9fb51a3800e38887106fabe116079661a8bd6ef390f3bc0238032e99f",
+          "bytes": 3867
+        }
+      ],
+      "note": "四个留出例，10×64×64，400 帧",
+      "shape": [
+        49,
+        64,
+        64
+      ],
+      "field": "polarization"
+    },
+    {
+      "slug": "r12_darcy",
+      "name_zh": "达西压力场",
+      "domain_zh": "多孔介质",
+      "kind": "field",
+      "arms": {
+        "nomus": "NOMUS",
+        "baseline": "MoNo",
+        "reference": "参考解"
+      },
+      "frames": 3,
+      "numbers": {
+        "speedup": "3.02×",
+        "headline": "200",
+        "unit": "/ 200",
+        "caption": "200 例全部更准，平均误差 0.13% vs 0.46%"
+      },
+      "benchmarks": [
+        {
+          "id": "R12",
+          "domain": "Porous media and engineering",
+          "benchmark": "Darcy pressure vs full MoNo",
+          "scope": "200 official 211² inputs · 71.23 MB of native FP64 pressure",
+          "comparator": "Released full MoNo, four-case blocks",
+          "latency": "3.02× at four-case block size",
+          "quality": "200/200 lower relative L2. Mean 0.1306% vs 0.4643%.",
+          "protocol": "RTX 5060. Same full pressure readout and throughput accounting. 241² internal grid.",
+          "evidence_ids": [
+            "S126"
+          ],
+          "ours_s": [
+            0.915,
+            0.915
+          ],
+          "ref_s": [
+            2.766,
+            2.766
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S126",
+          "file": "outputs/mono_darcy_211_full200_comparison_20261126.md",
+          "locator": "Lines 11–19",
+          "excerpt": "Six counterordered MoNo-light rounds and four-round full MoNo timing. Official smooth2 first 200 split.",
+          "sha256": "49956d118efce1e022242f38d7728e4ea6b537668a9af72bdc9cbc816c0032ec",
+          "bytes": 4487
+        }
+      ],
+      "note": "200 个官方算例，211² 网格",
+      "shape": [
+        3,
+        211,
+        211
+      ],
+      "field": "pressure"
+    },
+    {
+      "slug": "t01_acoustics",
+      "name_zh": "声波散射",
+      "domain_zh": "波动与声学",
+      "kind": "field",
+      "arms": {
+        "nomus": "NOMUS"
+      },
+      "frames": 50,
+      "numbers": {
+        "speedup": "591–1,088×",
+        "headline": "591",
+        "unit": "×",
+        "caption": "864/864 帧达标，最快快 1,088 倍"
+      },
+      "benchmarks": [
+        {
+          "id": "T02",
+          "domain": "The Well",
+          "benchmark": "Acoustic waves in random inclusions",
+          "scope": "Three holdouts · 256² · 96 forecasts · three fields",
+          "comparator": "Released Walrus FP32",
+          "latency": "591–1,088× including instance plan capture",
+          "quality": "864/864 frame-fields satisfy 10⁻⁴. Worst relative L2 8.90e−5.",
+          "protocol": "Matching six-frame input and full host FP64. Timings shown are warm. Including capture is 0.162–0.298 s.",
+          "evidence_ids": [
+            "S037"
+          ],
+          "ours_s": [
+            0.129,
+            0.224
+          ],
+          "ref_s": [
+            176,
+            190.4
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S037",
+          "file": "outputs/the_well_inclusions_walrus_comparison_20261125.md",
+          "locator": "Line 22",
+          "excerpt": "将初始压力的梯度方向用于估计环心，再拟合已观测环弧，把被夹杂物切断但参数一致的弧合并。这个恢复过程只读请求给出的首帧，保持实际场的孔洞与支撑。在原生 CPU 上独立复测三例，恢复耗时每例 19–22 ms。样本 31 的最坏误差从 1.93e-4 降至 8.90e-5，三例合计 864/864 个帧—场满足门槛。样本 0 的误差从 5.09e-8 变为 5.10e-8，样本 77 降至 2.99e-8。这个小样本证明了恢复初态在另一种介质中的适用性，仍需更广泛留出样本验证。 CPU/GPU 三例原生配对 · 环弧恢复三例",
+          "sha256": "71d6f7ea58738e1d7b461f444ccf63222cdee21c8b41eb8121e78989da47eb61",
+          "bytes": 6481
+        }
+      ],
+      "note": "Helmholtz omega006 sample 0，1024×256 复声压场",
+      "shape": [
+        50,
+        320,
+        80
+      ],
+      "field": "|p|"
+    },
+    {
+      "slug": "e01_geophysics",
+      "name_zh": "地震波场",
+      "domain_zh": "地球物理",
+      "kind": "field",
+      "arms": {
+        "nomus": "NOMUS"
+      },
+      "frames": 107,
+      "numbers": {
+        "speedup": "1.82–2.49×",
+        "headline": "120",
+        "unit": "/ 120",
+        "caption": "120/120 个源场全部达标"
+      },
+      "benchmarks": [
+        {
+          "id": "E01",
+          "domain": "Waves and inverse problems",
+          "benchmark": "Earthquake scattered wavefield",
+          "scope": "24 combinations · four geologies × six frequencies × five sources · 101² complex fields",
+          "comparator": "Released GNO DDIM-2",
+          "latency": "1.82–2.49× by instance",
+          "quality": "120/120 source fields satisfy 10⁻⁴. Worst relative L2 2.62e−8.",
+          "protocol": "CPU refactor per unseen coefficient set vs same-host GPU model. One-time structural preparation 0.29 s.",
+          "evidence_ids": [
+            "S050"
+          ],
+          "ours_s": [
+            0.065,
+            0.084
+          ],
+          "ref_s": [
+            0.152,
+            0.172
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S050",
+          "file": "outputs/seismic_gno_full_release_symbolic_reuse_20261125.md",
+          "locator": "Line 16",
+          "excerpt": "两轮都通过 120/120 个震源的 10⁻⁴ 门。数值输出对公开参考的最大逐震源相对 L2 为 2.620×10⁻⁸，模型 0/120 通过，最大相对误差约 0.977。数值解对独立组装的原始 Helmholtz 矩阵最大残差 3.60×10⁻¹²。两轮的 24 例数值输出各自哈希匹配。此前 DDIM 10/20 的结果只覆盖 10 Hz 四例，便于参照模型速度–精度变化。 正序与配对 · 反序复核 · 此前三档 GNO",
+          "sha256": "ef48779b5917e4910418e93681242c4e88a4bc629da7ba6e0b84d08d9e8724f9",
+          "bytes": 5125
+        }
+      ],
+      "note": "Fourier-DeepONet sample1，三分量 uZ，32×32 × 320 步",
+      "shape": [
+        107,
+        32,
+        32
+      ],
+      "field": "uZ"
+    },
+    {
+      "slug": "m02_em",
+      "name_zh": "磁化演化",
+      "domain_zh": "电磁",
+      "kind": "series",
+      "arms": {
+        "series": "M(t)"
+      },
+      "frames": 2001,
+      "numbers": {
+        "pass": "200 / 200",
+        "headline": "200",
+        "unit": "帧",
+        "caption": "双层磁化 200 帧全部达标"
+      },
+      "benchmarks": [
+        {
+          "id": "M02",
+          "domain": "Materials and thermodynamics",
+          "benchmark": "NeuralMAG bilayer magnetization",
+          "scope": "Two initial states · 1024²×2 · 100 steps · three fields · 5.03 GB FP64 each",
+          "comparator": "FP16 U-Net",
+          "latency": "Ahead in all four paired runs",
+          "quality": "200/200 frames satisfy 10⁻⁴. Worst relative L2 1.62e−7 against native FFT reference.",
+          "protocol": "Original full 3D FFT control takes about 19 s. Warm kernels and complete host delivery.",
+          "evidence_ids": [
+            "S060"
+          ],
+          "ours_s": [
+            9.39,
+            9.56
+          ],
+          "ref_s": [
+            10.68,
+            10.85
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S060",
+          "file": "outputs/neuralmag_two_layer_full_rollout_20261126.md",
+          "locator": "Line 13",
+          "excerpt": "1024² 的 100 步和双层尺寸匹配发布计时档。每条轨迹包含 209,715,200 个三分量磁化向量，共 5,033,164,800 字节 FP64。两个固定大小的页锁定主机缓冲交替接收 CUDA 结果，计时到全部帧在主机端可用为止。两个初态共四轮反序配对，数值路线四轮均更快，比 FP16 PyTorch 图执行的模型约省时 12%，比原 FFT 约省时 50%。相对同实例原三维 FFT 轨迹，数值路线 200/200 帧通过 10⁻⁴，实测最大逐帧相对 L2 为 1.6208e-7。模型 0/200 帧通过，两个初态的最坏帧误差分别为 1.29% 和 1.50%。这里比较的是对同一数值参考轨迹的误差。 初 …",
+          "sha256": "490c765a872733c2311b7d084e4c2e9172784714976ffc182c75ca17f008dda6",
+          "bytes": 4166
+        }
+      ],
+      "note": "NeuralMAG 标准问题 4，发布参考示例（非 NOMUS 实测）",
+      "shape": [
+        4,
+        2001
+      ],
+      "channels": 4,
+      "note_data": "发布参考示例"
+    },
+    {
+      "slug": "p01_planetary",
+      "name_zh": "行星大气",
+      "domain_zh": "行星动力",
+      "kind": "field",
+      "arms": {
+        "nomus": "NOMUS"
+      },
+      "frames": 36,
+      "numbers": {
+        "speedup": "1,644×",
+        "headline": "1,002",
+        "unit": "帧",
+        "caption": "IC39_s1 长时程，快 1,644 倍"
+      },
+      "benchmarks": [
+        {
+          "id": "P01",
+          "domain": "Planetary dynamics",
+          "benchmark": "PlanetSWE long rollout",
+          "scope": "IC39_s1 · 256×512 · 1,002 forecasts · 3 fields · 3.152 GB FP64",
+          "comparator": "Walrus PlanetSWE · FP32 weights, TF32 kernels",
+          "latency": "1,644.15× vs measured Walrus configuration",
+          "quality": "Mean VRMSE 0.007681 vs 0.677033. Field VRMSE 0.003315 / 0.013682 / 0.006047 vs 0.321453 / 1.055210 / 0.654437.",
+          "protocol": "One paired RTX 5060 rollout. Specialized Walrus, FP32/TF32, 1,002 forecasts. Both offered the same six states. Ours uses the last four and public static terrain/forcing. Setup and pauses separate. See P03 for the BF16 prefix.",
+          "evidence_ids": [
+            "S001",
+            "S002"
+          ],
+          "ours_s": [
+            22.0628748,
+            22.0628748
+          ],
+          "ref_s": [
+            36274.7250419,
+            36274.7250419
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S001",
+          "file": "outputs/planetswe_walrus_fp32_aligned1002_replay_20261127.json",
+          "locator": "/stages/1002",
+          "excerpt": "NVIDIA GeForce RTX 5060 · FP32 with TF32 kernels · IC39_s1 · 1002 future frames · native 22.062875 s · native VRMSE 0.0076811756 · walrus 36274.725 s · walrus VRMSE 0.67703332",
+          "sha256": "846e63ef558f675655d581dd07085c30e79d271d38586e1bb908db0d32049df3",
+          "bytes": 600243
+        },
+        {
+          "id": "S002",
+          "file": "outputs/planetswe_terrain_projection_20261127.md",
+          "locator": "Line 16",
+          "excerpt": "复现静态地形的发布预处理",
+          "sha256": "fa5c5c9f28c9e034091d9ed2e323612bdb5362c39ec69025e05743a52865f199",
+          "bytes": 7752
+        }
+      ],
+      "note": "IC36_s1 的 36 帧（注意：1,002 帧比较属于 IC39）",
+      "shape": [
+        36,
+        96,
+        192
+      ],
+      "field": "height"
+    },
+    {
+      "slug": "k01_plasma",
+      "name_zh": "等离子体湍流",
+      "domain_zh": "等离子体",
+      "kind": "field3",
+      "arms": {
+        "0": "NOMUS",
+        "1": "DOPRI5",
+        "2": "DOP853"
+      },
+      "frames": 5,
+      "numbers": {
+        "speedup": "−30.97%",
+        "headline": "31",
+        "unit": "%",
+        "caption": "五窗口完整请求耗时降低 30.97%"
+      },
+      "benchmarks": [
+        {
+          "id": "K01",
+          "domain": "Plasma turbulence",
+          "benchmark": "GKW R239 five-window trajectory",
+          "scope": "Five fixed observation windows · five outputs · 894.77 MB full FP64/complex128",
+          "comparator": "Fused DOPRI5 numerical baseline",
+          "latency": "30.97% lower full-request latency in two counterordered pairs",
+          "quality": "All window-fields within 1e−4 vs finer DOP853. Worst relative L2 7.25e−5.",
+          "protocol": "Same initial state, grid, device and delivery. Fixed five-window horizon. Published GyroSwin is listed for benchmark context.",
+          "evidence_ids": [
+            "S128",
+            "S129"
+          ],
+          "ours_s": [
+            53.727,
+            53.727
+          ],
+          "ref_s": [
+            77.828,
+            77.828
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S128",
+          "file": "outputs/gkw_adaptive_distribution_20261125.md",
+          "locator": "Lines 3–5, 15–38",
+          "excerpt": "R239 fixed five-window FP64/complex128 request. Repeated DOPRI5 timing and finer DOP853 accuracy reference.",
+          "sha256": "5b1916af73142317ef6ce8f9ce711e68ea680fc1ecedad73c70093c5d70d08a5",
+          "bytes": 5260
+        },
+        {
+          "id": "S129",
+          "file": "outputs/gkw_adaptive_distribution_fused_five_20261125.json",
+          "locator": "/",
+          "excerpt": "Five-window fusion and tighter error-budget receipt.",
+          "sha256": "0ab11ca429ff0de9c1d903ccf880070fb93f1b34e8f8ad18ea4463f489e91ad7",
+          "bytes": 111537
+        }
+      ],
+      "note": "GKW R239，三路 × 五窗 × 96×135 切片",
+      "shape": [
+        3,
+        5,
+        96,
+        135
+      ],
+      "limits": {
+        "phi": [
+          -348.27074647319205,
+          348.27074647319205
+        ],
+        "df": [
+          -122.68405379952156,
+          122.68405379952156
+        ]
+      },
+      "time": [
+        98.40000000001281,
+        99.60000000001281,
+        100.8000000000128,
+        102.0000000000128,
+        103.2000000000128
+      ],
+      "files": [
+        "phi",
+        "df"
+      ]
+    },
+    {
+      "slug": "r11_solid",
+      "name_zh": "板件受力",
+      "domain_zh": "固体力学",
+      "kind": "solid",
+      "arms": {
+        "compression": "压缩",
+        "bending": "侧弯"
+      },
+      "frames": 1,
+      "numbers": {
+        "err": "0.07% vs 3.08%",
+        "headline": "44",
+        "unit": "×",
+        "caption": "位移误差 0.0700% vs 3.0810%"
+      },
+      "benchmarks": [
+        {
+          "id": "R11",
+          "domain": "Porous media and engineering",
+          "benchmark": "GeoPINONet perforated plate",
+          "scope": "Five held-out geometries · 351,601 query points · 450.05 MB FP64",
+          "comparator": "GeoPINONet with cached responses",
+          "latency": "Comparable warm latency",
+          "quality": "Displacement / stress / von Mises errors 0.1445% / 3.30% / 1.62% vs 2.9280% / 32.64% / 23.10%. 80/80 improve in all three.",
+          "protocol": "Matching prepared responses and locked host buffers. Geometry preparation separated.",
+          "evidence_ids": [
+            "S078"
+          ],
+          "ours_s": [
+            0.03164,
+            0.03164
+          ],
+          "ref_s": [
+            0.03189,
+            0.03189
+          ]
+        }
+      ],
+      "receipts": [
+        {
+          "id": "S078",
+          "file": "outputs/geopinonet_plate_full_response_comparison_20261126.md",
+          "locator": "Line 15",
+          "excerpt": "融合＋复用调用方锁页缓冲 · 31.64 ms · 31.89 ms",
+          "sha256": "be0f5371b83af1d0bbbaabd706500120f8fc8caf065369e9ae92256be685cc88",
+          "bytes": 4901
+        }
+      ],
+      "note": "GeoPINO-Net 验证例 7，板件 STL + 位移/应力点云",
+      "shape": [
+        6000,
+        12
+      ],
+      "columns": [
+        "x",
+        "y",
+        "z",
+        "ux",
+        "uy",
+        "uz",
+        "sxx",
+        "syy",
+        "szz",
+        "sxy",
+        "syz",
+        "sxz"
+      ]
+    }
+  ]
+}

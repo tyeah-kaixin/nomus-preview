@@ -9,11 +9,18 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.27896-b31b1b.svg)](https://arxiv.org/abs/2612.27896)
 [![PDF](https://img.shields.io/badge/PDF-22%20pages-1d8280.svg)](https://arxiv.org/pdf/2612.27896)
 [![HTML](https://img.shields.io/badge/HTML-arXiv%20HTML-1d8280.svg)](https://arxiv.org/html/2612.27896)
+[![Website](https://img.shields.io/badge/website-live-1d8280.svg)](https://tyeah-kaixin.github.io/nomus-preview/)
 [![License](https://img.shields.io/badge/license-arXiv%20non--exclusive-64748b.svg)](http://arxiv.org/licenses/nonexclusive-distrib/1.0/)
 
 </div>
 
 [![NOMUS-preview title card — click to watch the promo video](assets/nomus-preview-promo-poster.jpg)](assets/nomus-preview-promo.mp4)
+
+## Interactive website · 在线交互页面
+
+**Live: <https://tyeah-kaixin.github.io/nomus-preview/>**
+
+An interactive comparison viewer for NOMUS-preview: **12 physical simulation scenarios, 20 data views, and 5 error reports**. Step frame by frame, toggle side-by-side comparisons against baselines and reference solutions, inspect evidence hashes, and run the built-in shallow-water experiment in the browser. The static build is served from [`docs/`](docs/).
 
 ## Promo video · 宣传视频
 
@@ -81,5 +88,6 @@ The neural core contains approximately **3B parameters** with a hidden dimension
 | `README.md` | Project overview, links, and citation |
 | `assets/nomus-preview-promo.mp4` | 3:19 promo video (1080p) |
 | `assets/nomus-preview-promo-poster.jpg` | Title-card poster used above |
+| `docs/` | Interactive website static build, served via GitHub Pages |
 
 > Code, model weights, and benchmark datasets are not included in this repository. The paper is distributed under arXiv's [non-exclusive license to distribute](http://arxiv.org/licenses/nonexclusive-distrib/1.0/).

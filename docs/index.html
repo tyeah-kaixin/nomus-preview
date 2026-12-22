@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f4ec">
+    <meta name="description" content="浏览 NOMUS 的 12 个物理仿真场景，同帧对照模型与参考解，核对基准范围和证据。">
+    <title>物理仿真对照 · NOMUS-preview | Nomovance</title>
+    <link rel="icon" type="image/png" href="./assets/nomovance-mark-Ol_LOqkT.png">
+    <script type="module" crossorigin src="./assets/index-BQbIKP06.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B8TBUnUQ.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrapper masthead-inner">
+        <div class="brand">
+          <img class="brand-mark" src="./assets/nomovance-mark-Ol_LOqkT.png" alt="" width="36" height="36">
+          <span class="brand-team">Nomovance</span>
+          <span class="brand-divider" aria-hidden="true">｜</span>
+          <span class="brand-product">NOMUS-preview</span>
+        </div>
+        <nav class="section-links" aria-label="页面导航">
+          <a href="#simulation" aria-current="location">仿真对照</a>
+          <a href="#reports">误差分析</a>
+          <a href="#live-experiment">水深实验</a>
+        </nav>
+        <button id="share" type="button" class="share" title="复制当前场景、帧和方法的链接" aria-label="复制当前视图链接">
+          <span class="link-icon" aria-hidden="true"></span><span class="share-caption">分享视图</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrapper" id="simulation">
+      <header class="intro">
+        <h1>物理仿真对照</h1>
+        <p id="catalog-count" class="catalog-count"></p>
+        <div class="rail-actions" hidden>
+          <button type="button" id="rail-prev" aria-label="向前浏览场景"><span aria-hidden="true"></span></button>
+          <button type="button" id="rail-next" aria-label="向后浏览场景"><span aria-hidden="true"></span></button>
+        </div>
+      </header>
+      <nav id="scene-nav" class="scene-nav" aria-label="仿真场景"></nav>
+      <span id="copy-status" role="status"></span>
+      <dialog id="share-dialog" aria-labelledby="share-title">
+        <form method="dialog">
+          <h2 id="share-title">分享当前视图</h2>
+          <label>复制下方链接<input type="text" readonly></label>
+          <button type="submit" class="copy-button">关闭</button>
+        </form>
+      </dialog>
+      <dialog id="theater-dialog" aria-label="放大查看仿真"></dialog>
+      <div id="startup" class="startup" role="status">正在读取实验清单…</div>
+      <div id="workbench" class="workbench" hidden>
+        <section class="player" aria-labelledby="scene-title">
+          <header class="player-header">
+            <div class="scene-identity">
+              <h2 id="scene-title"></h2>
+              <p id="scene-category" class="scene-category"></p>
+            </div>
+            <label class="dataset-picker" hidden><span class="sr-only">展示数据</span><select id="dataset-select"></select></label>
+            <button type="button" id="compare" class="compare" aria-pressed="false">
+              <span class="split-icon" aria-hidden="true"></span>并排对照
+            </button>
+          </header>
+          <div id="field-controls" class="field-controls" hidden></div>
+          <div class="viewer">
+          <div id="views" class="views">
+            <figure class="plot" id="primary-panel">
+              <figcaption class="plot-header">
+                <span class="plot-label"><span aria-hidden="true"></span><span class="plot-method"></span></span>
+                <label class="select-wrap" hidden><span class="sr-only">主视图方法</span><select></select></label>
+              </figcaption>
+              <div class="plot-surface">
+                <canvas role="img"></canvas>
+                <div class="resource-status" hidden>
+                  <span role="status"></span><button type="button" hidden>重试</button>
+                </div>
+              </div>
+            </figure>
+            <figure class="plot" id="secondary-panel" hidden>
+              <figcaption class="plot-header">
+                <span class="plot-label"><span aria-hidden="true"></span><span class="plot-method"></span></span>
+                <label class="select-wrap"><span class="sr-only">对照视图方法</span><select></select></label>
+              </figcaption>
+              <div class="plot-surface">
+                <canvas role="img"></canvas>
+                <div class="resource-status" hidden>
+                  <span role="status"></span><button type="button" hidden>重试</button>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <div class="plot-tools">
+            <button type="button" id="reset-camera" class="tool-button" hidden aria-label="重置视角" title="重置视角"><span class="reset-icon" aria-hidden="true"></span></button>
+            <button type="button" id="expand" class="tool-button" aria-label="放大视图" title="放大视图"><span class="expand-icon" aria-hidden="true"></span></button>
+          </div>
+          </div>
+          <div id="timeline" class="timeline">
+            <div class="timeline-main">
+              <div class="transport">
+                <button type="button" id="previous" aria-label="上一帧" title="上一帧"><span aria-hidden="true"></span></button>
+                <button id="play" class="play-button" type="button" aria-label="播放" title="播放"><span aria-hidden="true"></span></button>
+                <button type="button" id="next" aria-label="下一帧" title="下一帧"><span aria-hidden="true"></span></button>
+              </div>
+              <label class="speed-control"><span class="sr-only">播放速度</span>
+                <select id="speed" title="播放速度">
+                  <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+                  <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+                </select>
+              </label>
+              <div class="track">
+                <div class="track-label">
+                  <label for="frame">展示帧</label>
+                  <output for="frame" id="frame-readout"></output>
+                </div>
+                <input type="range" id="frame" min="0" max="47" value="0" step="1" disabled>
+              </div>
+            </div>
+          </div>
+          <div class="view-meta">
+            <div id="legend" class="legend" hidden>
+              <span id="legend-name"></span>
+              <span id="legend-min" class="numeral"></span>
+              <span id="legend-ramp" class="legend-ramp" aria-hidden="true"></span>
+              <span id="legend-max" class="numeral"></span>
+            </div>
+            <div id="series-legend" class="series-legend" hidden><span>Mx</span><span>My</span><span>Mz</span></div>
+            <span id="gesture-hint" hidden>拖动旋转 · 双击复位</span>
+          </div>
+          <p id="frame-error" hidden></p>
+          <p id="data-note" class="data-note"></p>
+          <div id="run-notes"></div>
+          <a href="#reports" id="report-link" class="report-link" hidden></a>
+          <details id="run-source" class="benchmark-detail" hidden>
+            <summary>数据来源与补充记录</summary>
+            <div id="source-items"></div>
+          </details>
+        </section>
+        <aside id="benchmarks" class="benchmarks" aria-labelledby="benchmark-title" tabindex="-1"></aside>
+      </div>
+      <section id="reports" aria-labelledby="reports-title">
+        <h2 id="reports-title">逐帧与载荷误差</h2>
+        <div class="field-controls" id="report-tabs" role="group" aria-label="配对实验"></div>
+        <div class="report-grid">
+          <div>
+            <canvas role="img" class="report-chart"></canvas>
+            <div class="track-label"><label for="report-index">相对 L2 · 对数刻度</label><output for="report-index"></output></div>
+            <input type="range" id="report-index" min="0" step="1" value="0">
+          </div>
+          <div>
+            <label class="report-picker">记录<select id="report-case"></select></label>
+            <p class="report-subtitle">当前误差 · 完整请求中位耗时</p>
+            <div class="series-legend"><span></span><span></span></div>
+            <p id="report-note"></p>
+            <details class="report-source benchmark-detail"><summary>收据来源</summary><code></code></details>
+          </div>
+        </div>
+      </section>
+      <section id="live-experiment" hidden aria-labelledby="live-title"></section>
+      <footer class="footer"><span>Nomovance ｜ NOMUS-preview</span><span id="data-version"></span><a href="#simulation">回到仿真 ↑</a></footer>
+    </main>
+  </body>
+</html>
