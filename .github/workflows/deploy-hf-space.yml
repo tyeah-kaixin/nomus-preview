@@ -1,0 +1,107 @@
+name: Deploy interactive website to Hugging Face Space
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install huggingface_hub
+        run: pip install --quiet "huggingface_hub>=0.23"
+
+      - name: Upload website to Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import tempfile
+          from pathlib import Path
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+
+          candidates = ["Tyeahx/nomus-preview", "Tyeahx/nomus-preview-site"]
+          space_id = None
+          last_err = None
+          for cid in candidates:
+              try:
+                  api.create_repo(
+                      cid,
+                      repo_type="space",
+                      space_sdk="static",
+                      private=False,
+                      exist_ok=True,
+                  )
+                  space_id = cid
+                  break
+              except Exception as exc:  # e.g. name already used by another repo type
+                  last_err = exc
+                  print(f"could not use {cid}: {exc}")
+          if space_id is None:
+              raise SystemExit(f"failed to create Space: {last_err}")
+
+          readme = """---
+          title: NOMUS-preview 物理仿真对照
+          emoji: 🌊
+          colorFrom: blue
+          colorTo: indigo
+          sdk: static
+          pinned: false
+          ---
+
+          # NOMUS-preview · 物理仿真对照
+
+          交互式对照页面：12 个物理仿真场景、20 个数据视图、5 组误差报告。逐帧拖动，并排对照基线/参考解，查看证据哈希，并在浏览器里运行圆盘水深实验。
+
+          - 论文（arXiv）：<https://arxiv.org/abs/2612.27896>
+          - GitHub：<https://github.com/tyeah-kaixin/nomus-preview>
+          - GitHub Pages：<https://tyeah-kaixin.github.io/nomus-preview/>
+          - 项目主页（Hugging Face Dataset）：<https://huggingface.co/datasets/Tyeahx/nomus-preview>
+          """
+          # strip the leading indentation used to keep the YAML block tidy
+          readme = "\n".join(line[10:] if line.startswith("          ") else line for line in readme.splitlines()) + "\n"
+
+          with tempfile.TemporaryDirectory() as tmp:
+              stage = Path(tmp) / "site"
+              import shutil
+
+              shutil.copytree("docs", stage)
+              (stage / "README.md").write_text(readme, encoding="utf-8")
+              commit = api.upload_folder(
+                  repo_id=space_id,
+                  repo_type="space",
+                  folder_path=str(stage),
+                  commit_message="Deploy NOMUS-preview interactive website",
+              )
+              print("space:", space_id)
+              print("commit:", getattr(commit, "commit_url", commit))
+              print("url: https://huggingface.co/spaces/" + space_id)
+          PY
+
+      - name: Verify Space responds
+        run: |
+          set -e
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            code=$(curl -sL -o /tmp/space.html -w "%{http_code}" "https://huggingface.co/spaces/Tyeahx/nomus-preview" || true)
+            echo "attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              grep -o "<title>[^<]*</title>" /tmp/space.html | head -1 || true
+              break
+            fi
+            sleep 6
+          done
