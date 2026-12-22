@@ -18,9 +18,9 @@
 
 ## Interactive website · 在线交互页面
 
-**Live: <https://tyeah-kaixin.github.io/nomus-preview/>**
+**Live: [GitHub Pages](https://tyeah-kaixin.github.io/nomus-preview/) · [Hugging Face Space](https://huggingface.co/spaces/Tyeahx/nomus-preview)**
 
-An interactive comparison viewer for NOMUS-preview: **12 physical simulation scenarios, 20 data views, and 5 error reports**. Step frame by frame, toggle side-by-side comparisons against baselines and reference solutions, inspect evidence hashes, and run the built-in shallow-water experiment in the browser. The static build is served from [`docs/`](docs/).
+An interactive comparison viewer for NOMUS-preview: **12 physical simulation scenarios, 20 data views, and 5 error reports**. Step frame by frame, toggle side-by-side comparisons against baselines and reference solutions, inspect evidence hashes, and run the built-in shallow-water experiment in the browser. The static build is served from [`docs/`](docs/) (GitHub Pages) and deployed to the Hugging Face Space via GitHub Actions.
 
 ## Promo video · 宣传视频
 
